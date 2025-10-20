@@ -1,7 +1,7 @@
 import {   useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { authLogin } from '../components/login/authSlice';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 const Login = () => {
   const dispatch = useDispatch();
@@ -50,7 +50,7 @@ const Login = () => {
  },[token,navigate])
 
   return (
-    <div className='flex justify-center items-center bg-sky-200 space-y-4 p-5 rounded-md m-10 w-72'>
+    <div className='flex justify-center items-center bg-sky-200 space-y-4 p-5 rounded-md m-10 w-auto'>
       <form className='mb-6' onSubmit={handleSubmit}>
         <h2 className='text-xl font-semibold mb-3 text-indigo-500'>Login</h2>
 
@@ -85,6 +85,13 @@ const Login = () => {
         >
           {loading ? "Logging in..." : "Login"}
         </button>
+        <div className="flex items-center space-x-2 mt-4">
+  <hr className="flex-grow border-t-2 border-gray-600" />
+  <p className="text-gray-700 text-sm">OR</p>
+  <hr className="flex-grow border-t-2 border-gray-600" />
+</div>
+
+<span>New to Task-Tracker? <Link to={"/signup"} className='text-blue-800'>Create an account</Link></span>
 
         {error && <p className="text-red-500 mt-2 text-sm">{error}</p>}
       </form>

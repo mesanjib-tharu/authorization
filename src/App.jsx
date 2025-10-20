@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard';
 import { ToastContainer } from 'react-toastify';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import Register from './pages/Register';
 function App() {
 
 
@@ -21,6 +22,7 @@ function App() {
   <Routes>
     <Route path="/" element={<Navigate to="/login" replace="/"/>} />
     <Route path="/login" element={<Login />} />
+    <Route path="/signup" element={<Register />} />
     <Route
           path="/dashboard"
           element={

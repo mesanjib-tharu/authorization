@@ -17,8 +17,10 @@ const initialState = {
 export const authLogin = createAsyncThunk(
     "user/authLogin",
     async ({ email, password }, thunkAPI) => {
+      console.log("base url ",Login_URL)
       try {
-        const response = await fetch(Login_URL, {
+        // const response = await fetch(Login_URL, {
+          const response = await fetch(`http://localhost:3000/api/user/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -32,6 +34,7 @@ export const authLogin = createAsyncThunk(
         }
   
         const data = await response.json();
+        console.log("dt ",data)
         return data; // This goes to `action.payload`
       } catch (error) {
         return thunkAPI.rejectWithValue(error.message);
@@ -59,6 +62,7 @@ const authSlice = createSlice({
       })
       .addCase(authLogin.fulfilled, (state, action) => {
         state.loading = false;
+        state.error = null;
         // state.name = action.payload.name;
         // state.email = action.payload.email;
         // state.role = action.payload.role;
